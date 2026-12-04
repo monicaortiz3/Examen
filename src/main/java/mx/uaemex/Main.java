@@ -1,5 +1,6 @@
 package mx.uaemex;
 
+import mx.uaemex.etl.Cargador;
 import mx.uaemex.etl.Extractor;
 import mx.uaemex.etl.Transformador;
 import mx.uaemex.modelo.Cliente;
@@ -41,6 +42,13 @@ public class Main {
             System.out.println(producto.getIdProducto() + " | " + producto.getNombre() + " | "
             + producto.getPrecio());
         }
+        //VALIDACION VENTAS
+        List<Venta> ventasValidas = transformador.filtrarVentas(ventas,clientesValidos,productosValidos,errores);
+        System.out.println("\nPRODUCTOS VALIDOS");
+        for (Venta venta : ventasValidas){
+            System.out.println("Venta: " + venta.getIdVenta() + " | Cliente: " + venta.getIdCliente()
+            + " | Producto: " + venta.getIdProducto() + " | Cantidad: " + venta.getCantidad());
+        }
         // MOSTRAR REGISTROS INVALIDOS
         System.out.println("\nREGISTROS INVALIDOS");
         for (String error : errores){
@@ -59,8 +67,17 @@ public class Main {
         System.out.println("Productos invalidos: "
                 + (productos.size() - productosValidos.size()));
 
+        System.out.println("Ventas validas: "
+                + ventasValidas.size());
+
         System.out.println("Total de errores: "
                 + errores.size());
+
+
+
+        Cargador cargador = new Cargador();
+        cargador.cargarCuarentena(errores);
+
     }
 
 }

@@ -1,0 +1,6 @@
+Cliente 104 - El nombre del cliente es obligatorio
+Cliente 105 - El nombre del cliente es obligatorio
+Productos 205 - El precio del producto es nulo
+Productos 206 - El nombre del producto es obligatorio
+Venta 305 - El cliente no existe o es inválido
+Venta 306 - La cantidad es nula
